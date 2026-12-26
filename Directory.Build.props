@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <SPTVersion Condition="'$(SPTVersion)' == ''">4.1</SPTVersion>
+    <DefineConstants Condition="'$(SPTVersion)' == '5.0'">$(DefineConstants);SPT5</DefineConstants>
+    <BaseOutputPath Condition="'$(SPTVersion)' == '5.0'">bin\5.0\</BaseOutputPath>
+    <GameRoot Condition="'$(GameRoot)' == '' and '$(SPTVersion)' == '5.0'">D:\Games\SPT5</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == ''">D:\Games\SPT-4.1</GameRoot>
+    <SPT_DIR Condition="'$(SPT_DIR)' == ''">$(GameRoot)\SPT_Runtime</SPT_DIR>
+  </PropertyGroup>
+  <Target Name="CheckSptVersion" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(SPTVersion)' != '4.1' and '$(SPTVersion)' != '5.0'" Text="Set SPTVersion to 4.1 or 5.0." />
+  </Target>
+</Project>

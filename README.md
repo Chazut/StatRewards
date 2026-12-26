@@ -55,6 +55,18 @@ The ZIP also includes a [random loot preset](addons/random_loot/mod_config.jsonc
 
 ## Build and test
 
+For SPT 5.0, use the .NET 10 SDK and the server from the target installation. Run these commands from the repository root.
+
+```powershell
+$spt = 'D:\Games\SPT5\SPT_Runtime'
+dotnet build src/StatRewards -c Release -p:SPTVersion=5.0 "-p:SPT_DIR=$spt" -p:DeployMod=false
+dotnet run --project tests/StatRewards.Checks -c Release -p:SPTVersion=5.0 "-p:SPT_DIR=$spt" -p:DeployMod=false -- $spt
+```
+
+Copy `src/StatRewards/bin/5.0/Release/net10.0/StatRewards.dll` into `user/mods/StatRewards` under the runtime. Copy the config and optional preset folders on first install. Keep `progress` local to each installation.
+
+### SPT 4.1
+
 From the repository root, use the .NET 10 SDK and point `$spt` at your SPT runtime. The empty deployment path keeps the build in the repository.
 
 ```powershell

@@ -9,10 +9,6 @@
     <RootNamespace>StatRewards</RootNamespace>
   </PropertyGroup>
 
-  <PropertyGroup>
-    <SPT_DIR>C:\Games\SPT-4.1\SPT_Runtime</SPT_DIR>
-  </PropertyGroup>
-
   <!-- Copy config folder into Release output -->
   <ItemGroup Condition="'$(Configuration)' == 'Release'">
     <None Include="..\..\config\**\*.*">
@@ -29,7 +25,7 @@
     <EmbeddedResource Include="../../branding/stat-rewards.svg" LogicalName="StatRewards.Icon.svg" />
   </ItemGroup>
 
-  <!-- SPT 4.1 server references via MSBuild property SPT_DIR -->
+  <!-- SPT server references via MSBuild property SPT_DIR -->
   <ItemGroup Condition="'$(SPT_DIR)' != ''">
     <Reference Include="SPTarkov.Server.Web" HintPath="$(SPT_DIR)/SPTarkov.Server.Web.dll" Private="false" />
     <Reference Include="SPTarkov.Server.Core">
@@ -64,12 +60,12 @@
     <ModDeployDir>$(SPT_DIR)\user\mods\StatRewards</ModDeployDir>
   </PropertyGroup>
 
-  <Target Name="DeployMod" AfterTargets="Build" Condition="Exists('$(ModDeployDir)')">
+  <Target Name="DeployMod" AfterTargets="Build" Condition="'$(DeployMod)' != 'false' and ('$(SPTVersion)' == '4.1' or '$(DeployMod)' == 'true') and Exists('$(ModDeployDir)')">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
     <Message Importance="high" Text="[StatRewards] Deployed DLL to $(ModDeployDir)" />
   </Target>
 
-  <Target Name="DeployModAssets" AfterTargets="Build" Condition="Exists('$(ModDeployDir)')">
+  <Target Name="DeployModAssets" AfterTargets="Build" Condition="'$(DeployMod)' != 'false' and ('$(SPTVersion)' == '4.1' or '$(DeployMod)' == 'true') and Exists('$(ModDeployDir)')">
     <ItemGroup>
       <ConfigFiles Include="..\..\config\**\*.*" />
     </ItemGroup>

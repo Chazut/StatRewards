@@ -24,6 +24,11 @@ public sealed record RuntimeFixture(RewardGenerator Generator, LocaleService Loc
         var db = Path.Combine(root, "SPT_Data", "database");
         var json = new JsonUtil([new SptJsonConverterRegistrator()]);
         var templates = new TemplateTable {
+#if SPT5
+            // These SPT 5 tables are not read by item and preset generation.
+            MainQuestNotes = null!, MainQuests = null!, QuestChains = null!, QuestVariables = null!,
+            VariableGroups = null!, Endings = null!, SubtitleTracks = null!, Tapes = null!, LeagueRanks = null!,
+#endif
             Items = json.DeserializeFromFile<Dictionary<MongoId, TemplateItem>>(Path.Combine(db, "templates", "items.json"))!,
             Quests = [], Character = [], CustomisationStorage = [], Prestige = null!, RepeatableQuests = null!, Handbook = null!,
             Customization = [], Dialogue = null!, Profiles = [], Prices = [], DefaultEquipmentPresets = [],
