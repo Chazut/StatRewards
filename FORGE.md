@@ -18,6 +18,6 @@ Want rarer payouts or different loot? Open **StatRewards** in SPT's web menu as 
 
 ### Installation
 
-Extract the ZIP into your **SPT 4.1.x** game folder, next to `EscapeFromTarkov.exe`, and start the server. On an existing profile, tracking begins from your current stats. When updating, keep your existing `config/mod_config.jsonc` and `progress/` folder.
+Choose the server ZIP for **SPT 4.1.x** or **SPT 5.0.x**. Stop the server, extract the ZIP next to `EscapeFromTarkov.exe`, then start the server. Tracking starts from your current stats. If you're updating StatRewards, replace only `StatRewards.dll` to keep your settings and progress.
 
 [Report an issue](https://github.com/Chazut/StatRewards/issues) · [Buy me a coffee](https://ko-fi.com/chazut)

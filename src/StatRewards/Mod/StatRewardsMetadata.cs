@@ -10,7 +10,7 @@ public sealed record StatRewardsMetadata : IModMetadata, SPTarkov.Server.Web.IMo
     public string Name { get; init; } = "StatRewards";
     public string Author { get; init; } = "Chazut";
     public List<string>? Contributors { get; init; }
-    public SemVerVersion Version { get; init; } = new("1.3.0");
+    public SemVerVersion Version { get; init; } = new("2.0.0");
 #if SPT5
     public SemVerRange SptVersion { get; init; } = new("~5.0.0");
 #else

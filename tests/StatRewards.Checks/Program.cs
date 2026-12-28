@@ -69,7 +69,18 @@ for (int i = 0; i < 12; i++)
 var stacks = fixture.Generator.Generate(new() {reward_count=1,reward_pool=[ammo]});
 Check(stacks.Single().Upd?.StackObjectsCount == fixture.Templates.Items[stacks[0].Template].Properties!.StackMaxSize,"Ammo is still a full stack");
 Check(fixture.Generator.Generate(new() {reward_count=2,reward_pool=[fixedCash]},2,false).Count==4,"Classic mode and combined triggers");
-Check(new StatRewardsMetadata().HomePage == "/statrewards", "SPT landing page");
+var metadata = new StatRewardsMetadata();
+Check(metadata.HomePage == "/statrewards", "SPT landing page");
+var assembly = typeof(StatRewardsMetadata).Assembly;
+Check(metadata.Version.ToString() == assembly.GetName().Version!.ToString(3), "Release metadata matches assembly");
+#if SPT5
+const string target = "5.0.0", other = "4.1.7";
+#else
+const string target = "4.1.7", other = "5.0.0";
+#endif
+Check(metadata.SptVersion.IsSatisfied(target) && !metadata.SptVersion.IsSatisfied(other), "SPT release range");
+Check(assembly.GetReferencedAssemblies().Single(x => x.Name == "SPTarkov.Server.Core").Version!.Major ==
+    Version.Parse(target).Major, "SPT server references");
 Check(SettingsFile.Parse("{ \"debug\": true }").varied_parcels,"Legacy configs default to variety");
 
 var checker = new StatChecker(new TestLogger<StatChecker>());
